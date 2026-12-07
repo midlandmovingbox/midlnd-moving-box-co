@@ -35,10 +35,40 @@ const BUSINESS_SCHEMA = {
   },
 };
 
+const WEBSITE_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://midlandmovingbox.com/#website',
+  url: 'https://midlandmovingbox.com',
+  name: 'Midland Moving Box Co.',
+  alternateName: ['Midland Moving Box', 'Midland Moving Box Company'],
+  publisher: { '@id': 'https://midlandmovingbox.com/#business' },
+};
+
+// Each package as a priced offer, so search engines can show the price.
+const PRODUCT_SCHEMAS = Object.entries(PACKAGES).map(([key, p]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${p.name}: moving tote rental (${p.totes} totes, ${p.dollies} dolly${p.dollies > 1 ? 's' : ''})`,
+  description: `Two-week rental of ${p.totes} reusable 27-gallon moving totes and ${p.dollies} dolly${p.dollies > 1 ? 's' : ''}, delivered and picked up in Midland and Odessa, TX.`,
+  image: 'https://midlandmovingbox.com/pkg-' + key + '.jpg',
+  brand: { '@type': 'Brand', name: 'Midland Moving Box Co.' },
+  offers: {
+    '@type': 'Offer',
+    url: 'https://midlandmovingbox.com/book?pkg=' + key,
+    price: String(p.price),
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    seller: { '@id': 'https://midlandmovingbox.com/#business' },
+  },
+}));
+
 export default function Home() {
   return (
     <>
       <JsonLd data={BUSINESS_SCHEMA} />
+      <JsonLd data={WEBSITE_SCHEMA} />
+      {PRODUCT_SCHEMAS.map((d, i) => <JsonLd key={i} data={d} />)}
       <JsonLd data={faqSchema(FAQ_ITEMS.map((i) => ({ q: i.q, a: i.a })))} />
       <div className="topbar">
         <div className="wrap topbar-inner">
@@ -66,7 +96,7 @@ export default function Home() {
               <div className="hero-note" style={{ marginTop: 18 }}>Free delivery &amp; pickup in select areas · Rental packages start at $109</div>
             </div>
             <div className="hero-visual">
-              <img className="hero-photo" src="/hero-totes.jpg" alt="Black Midland Moving Box Co. totes with yellow lids stacked in a living room, one open and packed" width="1536" height="1024" />
+              <img className="hero-photo" fetchPriority="high" src="/hero-totes.jpg" alt="Black Midland Moving Box Co. totes with yellow lids stacked in a living room, one open and packed" width="1536" height="1024" />
             <div className="ticket">
               <div className="ticket-head">
                 <div className="to">Deliver To<br /><strong style={{ color: 'var(--ink)', fontFamily: "'Figtree'", fontSize: 14 }}>Your Address, Midland TX</strong></div>
@@ -232,6 +262,15 @@ export default function Home() {
               <a href="/moving-box-rental-odessa-tx" style={{ textDecoration: 'underline' }}>Moving box rentals in Odessa</a>
               {' · '}
               <a href="/moving-tote-rental-vs-cardboard-boxes" style={{ textDecoration: 'underline' }}>Totes vs. cardboard</a>
+            </span>
+            <span>
+              <a href="/how-many-moving-boxes-do-i-need" style={{ textDecoration: 'underline' }}>How many boxes do I need?</a>
+              {' · '}
+              <a href="/moving-checklist-midland-odessa-tx" style={{ textDecoration: 'underline' }}>Moving checklist</a>
+              {' · '}
+              <a href="/moving-supplies-midland-odessa-tx" style={{ textDecoration: 'underline' }}>Moving supplies</a>
+              {' · '}
+              <a href="/moving-to-midland-odessa-tx" style={{ textDecoration: 'underline' }}>Moving to Midland &amp; Odessa</a>
             </span>
           </div>
         </div>

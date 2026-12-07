@@ -1,8 +1,9 @@
-export const metadata = {
+import { withSocial } from '../../lib/site';
+export const metadata = withSocial({
   alternates: { canonical: '/privacy' },
   title: 'Privacy Policy — Midland Moving Box Co.',
   description: 'How Midland Moving Box Co. collects, uses and protects your information.',
-};
+});
 
 import SiteLogo from '../../components/SiteLogo';
 

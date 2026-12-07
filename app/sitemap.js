@@ -1,12 +1,15 @@
+import { GUIDES, SITE_URL } from '../lib/site';
+
+// lastModified is a fixed date per page (bump it when the page's content changes).
+// Google ignores lastmod values that change on every request.
+const UPDATED = '2026-12-07';
+
 export default function sitemap() {
-  const base = 'https://midlandmovingbox.com';
-  const page = (path, priority, changeFrequency = 'monthly') => ({ url: base + path, changeFrequency, priority, lastModified: new Date() });
+  const page = (path, priority, changeFrequency = 'monthly', lastModified = UPDATED) => ({ url: SITE_URL + path, changeFrequency, priority, lastModified });
   return [
     page('', 1),
     page('/book', 0.8),
-    page('/moving-box-rental-midland-tx', 0.8),
-    page('/moving-box-rental-odessa-tx', 0.8),
-    page('/moving-tote-rental-vs-cardboard-boxes', 0.7),
+    ...GUIDES.map((g, i) => page(g.path, i < 2 ? 0.8 : 0.7)),
     page('/fees', 0.4),
     page('/terms', 0.2, 'yearly'),
     page('/privacy', 0.2, 'yearly'),

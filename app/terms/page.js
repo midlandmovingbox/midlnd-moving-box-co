@@ -1,10 +1,11 @@
+import { withSocial } from '../../lib/site';
 import { POLICY, usd } from '../../lib/policy';
 
-export const metadata = {
+export const metadata = withSocial({
   alternates: { canonical: '/terms' },
   title: 'Terms & Conditions — Midland Moving Box Co.',
   description: 'Rental terms, fees and policies for Midland Moving Box Co.',
-};
+});
 
 import SiteLogo from '../../components/SiteLogo';
 

@@ -1,12 +1,12 @@
 import ContentPage, { PackageTable, faqSchema } from '../../components/ContentPage';
-import { SITE_URL } from '../../lib/site';
+import { SITE_URL, withSocial } from '../../lib/site';
 
-export const metadata = {
-  title: 'Moving Tote Rental vs. Cardboard Boxes: Which Is Better? | Midland Moving Box Co.',
+export const metadata = withSocial({
+  title: 'Moving Tote Rental vs. Cardboard Boxes | Midland Moving Box Co.',
   description:
     'Should you rent plastic moving totes or buy cardboard boxes? A plain comparison of cost, effort, cleanup and protection, plus how tote rental works in Midland & Odessa, TX.',
   alternates: { canonical: '/moving-tote-rental-vs-cardboard-boxes' },
-};
+});
 
 const FAQ = [
   { q: 'What is moving tote rental?', a: 'Moving tote rental means you rent reusable plastic totes (and usually a dolly) for the length of your move instead of buying cardboard boxes. The totes are delivered to you, you pack and move, and the rental company picks them up when you are finished.' },
@@ -25,7 +25,7 @@ export default function Page() {
     mainEntityOfPage: SITE_URL + '/moving-tote-rental-vs-cardboard-boxes',
   };
   return (
-    <ContentPage schema={[article, faqSchema(FAQ)]}>
+    <ContentPage path="/moving-tote-rental-vs-cardboard-boxes" crumb="Moving totes vs. cardboard boxes" schema={[article, faqSchema(FAQ)]}>
       <h1 style={{ marginTop: 16 }}>Moving tote rental vs. cardboard boxes</h1>
       <p>
         Most people picture moving boxes as cardboard they buy, tape, and later throw away. Moving tote rental is a

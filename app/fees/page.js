@@ -1,11 +1,12 @@
+import { withSocial } from '../../lib/site';
 import { POLICY, usd } from '../../lib/policy';
 import SiteLogo from '../../components/SiteLogo';
 
-export const metadata = {
+export const metadata = withSocial({
   alternates: { canonical: '/fees' },
   title: 'Fees & Charges — Midland Moving Box Co.',
   description: 'Every fee and charge that can apply to a Midland Moving Box Co. rental.',
-};
+});
 
 export default function Fees() {
   const p = POLICY;

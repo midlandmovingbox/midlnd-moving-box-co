@@ -1,11 +1,11 @@
 import ContentPage, { PackageTable, faqSchema } from '../../components/ContentPage';
-import { SITE_URL } from '../../lib/site';
+import { SITE_URL, withSocial } from '../../lib/site';
 
-export const metadata = {
+export const metadata = withSocial({
   title: 'Moving Box Rentals in Odessa, TX | Midland Moving Box Co.',
   description: "Rent reusable plastic moving totes and dollies in Odessa, TX. Delivered to your door and picked up when you're done. Packages from $109 for two weeks.",
   alternates: { canonical: '/moving-box-rental-odessa-tx' },
-};
+});
 
 const FAQ = [
   {
@@ -33,7 +33,7 @@ export default function Page() {
     url: SITE_URL + '/moving-box-rental-odessa-tx',
   };
   return (
-    <ContentPage schema={[service, faqSchema(FAQ)]}>
+    <ContentPage path="/moving-box-rental-odessa-tx" crumb="Moving box rentals in Odessa, TX" schema={[service, faqSchema(FAQ)]}>
       <h1 style={{ marginTop: 16 }}>Moving box rentals in Odessa, TX</h1>
       <p>Midland Moving Box Co. rents reusable plastic moving totes and dollies, delivered to your door in Odessa and picked up when you're done. No cardboard to buy, no tape, and nothing to flatten or throw away.</p>
 

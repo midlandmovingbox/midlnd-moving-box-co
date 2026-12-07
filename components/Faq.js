@@ -51,6 +51,14 @@ export const FAQ_ITEMS = [
     a: "Delivery and pickup are free in select ZIP codes, with a small fee for nearby and outlying ZIP codes. Check the service area section above, or enter your addresses on the reservation form and the fee shows up before you submit. If your ZIP isn't on our list, we'll email you a quote to approve first.",
   },
   {
+    q: 'Do you rent moving bins, crates, dollies and blankets?',
+    a: "Yes. Our moving totes are heavy-duty plastic bins with lids, sometimes called moving crates, and every package includes dollies. Extra totes, extra dollies and moving blankets (set of 6) can be added with a package. We rent them, deliver them and pick them up.",
+  },
+  {
+    q: 'Do you provide movers or trucks?',
+    a: "No. We rent the moving totes, dollies and blankets and deliver and pick them up. We don't provide movers or trucks, so you can pair us with whoever is moving the furniture, or do it yourself.",
+  },
+  {
     q: 'Is sales tax included?',
     a: 'No. Texas sales tax (8.25%) is added to your rental total and to any fee or charge, and you see the exact rental amount before you submit.',
   },
