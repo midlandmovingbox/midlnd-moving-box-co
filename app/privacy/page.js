@@ -1,4 +1,5 @@
 export const metadata = {
+  alternates: { canonical: '/privacy' },
   title: 'Privacy Policy — Midland Moving Box Co.',
   description: 'How Midland Moving Box Co. collects, uses and protects your information.',
 };

@@ -1,6 +1,7 @@
 import { POLICY, usd } from '../../lib/policy';
 
 export const metadata = {
+  alternates: { canonical: '/terms' },
   title: 'Terms & Conditions — Midland Moving Box Co.',
   description: 'Rental terms, fees and policies for Midland Moving Box Co.',
 };
